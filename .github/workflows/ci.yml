@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Tests de las practicas 4 y 5
+        shell: bash
+        run: |
+          set -e
+          for d in practica-4 practica-5; do
+            echo "=== $d ==="
+            if [ -f "$d/package.json" ]; then
+              (cd "$d" && npm install && npm test)
+            elif ls "$d"/*.test.js >/dev/null 2>&1; then
+              node --test "$d"/*.test.js || npx --yes jest "$d"
+            elif ls "$d"/test_*.py "$d"/*_test.py "$d"/tests >/dev/null 2>&1; then
+              if [ -f "$d/requirements.txt" ]; then pip install -r "$d/requirements.txt"; fi
+              pip install pytest
+              python -m pytest "$d"
+            else
+              echo "No encontre tests en $d"
+              ls -R "$d"
+              exit 1
+            fi
+          done
