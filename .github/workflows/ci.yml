@@ -23,7 +23,9 @@ jobs:
             echo "=== $d ==="
             if [ -f "$d/package.json" ]; then
               (cd "$d" && npm install && npm test)
-            elif ls "$d"/test_*.py "$d"/*_test.py "$d"/tests 2>/dev/null | grep -q .; then
+            elif ls "$d"/*.test.js >/dev/null 2>&1; then
+              node --test "$d"/*.test.js || npx --yes jest "$d"
+            elif ls "$d"/test_*.py "$d"/*_test.py "$d"/tests >/dev/null 2>&1; then
               if [ -f "$d/requirements.txt" ]; then pip install -r "$d/requirements.txt"; fi
               pip install pytest
               python -m pytest "$d"
