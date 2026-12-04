@@ -15,5 +15,5 @@
 - [Práctica 5](practica-5/diagnostico.md)
 - [Práctica 6](practica-6/arquitectura.md)
 - [Práctica 7](practica-7/adr-001-arquitectura.md)
-- Práctica 8
+- [Práctica 8](practica-8/evidencia.md)
 - Práctica 9
