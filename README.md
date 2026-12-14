@@ -16,4 +16,4 @@
 - [Práctica 6](practica-6/arquitectura.md)
 - [Práctica 7](practica-7/adr-001-arquitectura.md)
 - [Práctica 8](practica-8/evidencia.md)
-- Práctica 9
+- [Práctica 9](practica-9/bitacora.md)
