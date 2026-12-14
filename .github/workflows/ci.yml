@@ -19,7 +19,7 @@ jobs:
         shell: bash
         run: |
           set -e
-          for d in practica-4 practica-5; do
+          for d in practica-4 practica-5 practica-9; do
             echo "=== $d ==="
             if [ -f "$d/package.json" ]; then
               (cd "$d" && npm install && npm test)
