@@ -1,2 +1,4 @@
 PROMPT 1
 Implementá en practica-9/abonos.js la función calcularMoraConAbonos(monto, abonos, diasVencidos) para que pasen los tests de abajo, sin modificarlos. Reglas: CommonJS (module.exports), reutilizá calcularMora de ../practica-4/fiados, sin dependencias nuevas, validá que abonos sea un arreglo de números >= 0 y que su suma no supere el monto (lanzar Error). Devolveme solo el código del archivo, sin explicación.
+
+PROMPT 2 (alternativa): pedi otra implementacion con distinto enfoque y comparacion

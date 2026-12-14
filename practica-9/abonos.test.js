@@ -47,5 +47,9 @@ test('lanza error cuando un abono es negativo', () => {
   assertEqual(lanzo, true);
 });
 
+test('abonos decimales que suman exacto el monto no fallan', () => {
+  const resultado = calcularMoraConAbonos(0.3, [0.1, 0.2], 5);
+  assertEqual(resultado, 0);
+});
 console.log(fallidos === 0 ? '\nTodo verde' : '\n' + fallidos + ' test(s) fallaron');
 process.exitCode = fallidos === 0 ? 0 : 1;
